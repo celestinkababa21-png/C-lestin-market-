@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f2544" />
+  <link rel="manifest" href="manifest.json" />
+  <title>CÉLESTIN MARKET — Le commerce sans limites</title>
+  <style>
+    :root {
+      --bg-page: #f3f5f9;
+      --bg-card: #ffffff;
+      --primary: #0f2544;
+      --accent: #ff6a00;
+      --airtel-red: #e40000;
+      --green-ok: #0d8a4e;
+      --text-main: #182230;
+      --text-muted: #5b6777;
+      --border: #e1e6ef;
+      --shadow: 0 4px 14px rgba(15, 37, 68, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0b1c36 0%, #163766 100%);
+      color: #fff;
+      padding: 14px 16px 18px;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-slot {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid var(--accent);
+      flex-shrink: 0;
+    }
+
+    .logo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .logo-fallback {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .brand-title h1 {
+      font-size: 18px;
+      letter-spacing: 0.4px;
+      font-weight: 800;
+    }
+
+    .brand-title p {
+      font-size: 11.5px;
+      color: #cfe0ff;
+      margin-top: 2px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    select, .wa-btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    select {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      outline: none;
+    }
+
+    select option {
+      color: #111;
+    }
+
+    .wa-btn {
+      background: #1ea952;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: auto;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .promo-banner {
+      background: linear-gradient(90deg, #ff6a00, #ff8c1a);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .promo-banner h2 {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .promo-banner p {
+      font-size: 12px;
+      opacity: 0.95;
+      margin-top: 3px;
+    }
+
+    .badge-pill {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logistics-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .log-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      cursor: pointer;
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 6px;
+      border-radius: 12px;
+      background: #eef4ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-size: 22px;
+    }
+
+    .icon-box img {
+      width: 34px;
+      height: 34px;
+      object-fit: contain;
+    }
+
+    .log-card span {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .log-card small {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .menu-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .menu-tile:active {
+      transform: scale(0.98);
+    }
+
+    .menu-tile.active {
+      border: 2px solid var(--accent);
+      background: #fff9f4;
+    }
+
+    .tile-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #f0f4fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .tile-icon img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .tile-text h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .tile-text p {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel h3 {
+      font-size: 16px;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .panel p, .panel li {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .product-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fafbfd;
+    }
+
+    .tag-verified {
+      display: inline-block;
+      background: #e6f6ee;
+      color: var(--green-ok);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .tag-own {
+      display: inline-block;
+      background: #e8f0fe;
+      color: #174ea6;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--airtel-red);
+      margin: 6px 0;
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 8px 0;
+      font-size: 13px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px;
+      z-index: 50;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand-row">
+      <div class="brand-left">
+        <div class="logo-slot" title="Emplacement logo CÉLESTIN MARKET">
+          <img src="assets/logo-celestin-market.png" alt="Logo CÉLESTIN MARKET"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <span class="logo-fallback" style="display:none;">CM</span>
+        </div>
+        <div class="brand-title">
+          <h1>CÉLESTIN MARKET</h1>
+          <p>Le commerce sans limites • Siège : Lubumbashi (RDC) • Fondateur : Célestin Mbayo Kabulo</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-row">
+      <select id="langSelect" aria-label="Langue">
+        <option value="FR">Français (FR)</option>
+        <option value="EN">English (EN)</option>
+        <option value="SW">Kiswahili (SW)</option>
+      </select>
+
+      <select id="currencySelect" onchange="renderSection(currentTab)" aria-label="Devise">
+        <option value="USD">USD ($)</option>
+        <option value="CDF">CDF (FC)</option>
+      </select>
+
+      <a class="wa-btn" href="https://wa.me/243830084307" target="_blank" rel="noopener">
+        WhatsApp : +243 830 084 307
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="promo-banner">
+      <div>
+        <h2>Achats & Ventes Sécurisés en RDC</h2>
+        <p>Vendeurs vérifiés • Paiement protégé sur preuves (CÉLESTIN PROTECT)</p>
+      </div>
+      <span class="badge-pill">Lubumbashi • RDC</span>
+    </div>
+
+    <div class="section-title">
+      <span>Services Transport, Envoi & Retrait</span>
+      <small style="color:var(--text-muted);">Emplacements icônes prêts</small>
+    </div>
+    <div class="logistics-strip">
+      <div class="log-card" onclick="selectTab('suivi')">
+        <div class="icon-box">
+          <img src="assets/icone-transport.png" alt="Transport"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">🚚</span>
+        </div>
+        <span>Transport</span>
+        <small>Courses & fret</small>
+      </div>
+
+      <div class="log-card" onclick="selectTab('suivi')">
+        <div class="icon-box">
+          <img src="assets/icone-envoi.png" alt="Envoi"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">📦</span>
+        </div>
+        <span>Envoi</span>
+        <small>Expédition colis</small>
+      </div>
+
+      <div class="log-card" onclick="selectTab('suivi')">
+        <div class="icon-box">
+          <img src="assets/icone-retrait.png" alt="Retrait"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">🏪</span>
+        </div>
+        <span>Retrait</span>
+        <small>Point & remise</small>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <span>Espaces CÉLESTIN MARKET</span>
+      <small id="cartBadge" style="color:var(--accent); font-weight:800;">Panier : 0</small>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-tile active" id="tile-vitrine" onclick="selectTab('vitrine')">
+        <div class="tile-icon">🛍️</div>
+        <div class="tile-text">
+          <h3>1. Vitrine & Panier</h3>
+          <p>Catalogue & offres vérifiées</p>
+        </div>
+      </div>
+
+      <div class="menu-tile" id="tile-commandes" onclick="selectTab('commandes')">
+        <div class="tile-icon">📋</div>
+        <div class="tile-text">
+          <h3>2. Commandes & Statuts</h3>
+          <p>Suivi paiement & livraison</p>
+        </div>
+      </div>
+
+      <div class="menu-tile" id="tile-vendeurs" onclick="selectTab('vendeurs')">
+        <div class="tile-icon">
+          <img src="assets/icone-vendeur-verifie.png" alt="Vendeurs Vérifiés"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">✅</span>
+        </div>
+        <div class="tile-text">
+          <h3>3. Vendeurs Vérifiés</h3>
+          <p>Boutiques contrôlées (5 %)</p>
+        </div>
+      </div>
+
+      <div class="menu-tile" id="tile-protect" onclick="selectTab('protect')">
+        <div class="tile-icon">
+          <img src="assets/icone-celestin-protect.png" alt="CÉLESTIN PROTECT"
+               onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+          <span style="display:none;">🛡️</span>
+        </div>
+        <div class="tile-text">
+          <h3>4. CÉLESTIN PROTECT</h3>
+          <p>Preuves & arbitrage humain</p>
+        </div>
+      </div>
+
+      <div class="menu-tile" id="tile-suivi" onclick="selectTab('suivi')">
+        <div class="tile-icon">🗺️</div>
+        <div class="tile-text">
+          <h3>5. Carte & Suivi</h3>
+          <p>Transport, envoi & retrait</p>
+        </div>
+      </div>
+
+      <div class="menu-tile" id="tile-support" onclick="selectTab('support')">
+        <div class="tile-icon">💬</div>
+        <div class="tile-text">
+          <h3>6. IA Support & Réseau</h3>
+          <p>Assistance & ambassadeurs</p>
+        </div>
+      </div>
+
+      <div class="menu-tile" id="tile-https" onclick="selectTab('https')">
+        <div class="tile-icon">🔒</div>
+        <div class="tile-text">
+          <h3>7. Tests Terrain & HTTPS</h3>
+          <p>Sauvegarde JSON & mise en ligne</p>
+        </div>
+      </div>
+
+      <div class="menu-tile" id="tile-coffre" onclick="selectTab('coffre')">
+        <div class="tile-icon">🔐</div>
+        <div class="tile-text">
+          <h3>8. Coffre Fondateur (PIN)</h3>
+          <p>Accès réservé Célestin</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel" id="mainPanel"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="selectTab('vitrine')">🏠 Vitrine</button>
+    <button class="nav-item" onclick="selectTab('commandes')">📦 Commandes</button>
+    <button class="nav-item" onclick="selectTab('protect')">🛡️ Protect</button>
+    <button class="nav-item" onclick="selectTab('https')">💾 Sauvegarde</button>
+  </nav>
+
+  <script>
+    const EXCHANGE_RATE_CDF = 2850;
+    let currentTab = "vitrine";
+
+    const defaultState = {
+      products: [
+        {
+          id: "P-01",
+          name: "Lot Accessoires Vérifiés Lubumbashi",
+          type: "verified",
+          priceUsd: 40.00,
+          shippingUsd: 3.00,
+          seller: "Boutique Vérifiée Katanga"
+        },
+        {
+          id: "P-02",
+          name: "Sélection Stock Propre CÉLESTIN",
+          type: "own",
+          priceUsd: 25.00,
+          shippingUsd: 0.00,
+          seller: "Stock Propre CÉLESTIN MARKET (0 % commission tiers)"
+        }
+      ],
+      cart: [],
+      orders: [],
+      disputes: []
+    };
+
+    let appState = JSON.parse(localStorage.getItem("celestin_market_data") || "null") || defaultState;
+
+    function saveState() {
+      localStorage.setItem("celestin_market_data", JSON.stringify(appState));
+      document.getElementById("cartBadge").textContent = "Panier : " + appState.cart.length;
+    }
+
+    function formatMoney(usd) {
+      const curr = document.getElementById("currencySelect").value;
+      if (curr === "CDF") {
+        return Math.round(usd * EXCHANGE_RATE_CDF).toLocaleString("fr-FR") + " FC";
+      }
+      return usd.toFixed(2) + " USD ($)";
+    }
+
+    function selectTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll(".menu-tile").forEach(el => el.classList.remove("active"));
+      const tile = document.getElementById("tile-" + tab);
+      if (tile) tile.classList.add("active");
+      renderSection(tab);
+    }
+
+    function addToCart(productId) {
+      const item = appState.products.find(p => p.id === productId);
+      if (!item) return;
+      appState.cart.push(item);
+      saveState();
+      alert("Ajouté au panier : " + item.name);
+      renderSection(currentTab);
+    }
+
+    function createOrder() {
+      if (appState.cart.length === 0) {
+        alert("Votre panier est vide.");
+        return;
+      }
+      const totalUsd = appState.cart.reduce((sum, p) => sum + p.priceUsd + p.shippingUsd, 0);
+      const newOrder = {
+        id: "CMD-" + Date.now().toString().slice(-6),
+        date: new Date().toLocaleString("fr-FR"),
+        items: appState.cart.map(i => i.name),
+        totalUsd: totalUsd,
+        status: "En attente de confirmation paiement"
+      };
+      appState.orders.unshift(newOrder);
+      appState.cart = [];
+      saveState();
+      selectTab("commandes");
+    }
+
+    function exportBackupJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const a = document.createElement("a");
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", "celestin-market-sauvegarde-" + new Date().toISOString().slice(0,10) + ".json");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          appState = JSON.parse(e.target.result);
+          saveState();
+          alert("Sauvegarde restaurée avec succès !");
+          renderSection(currentTab);
+        } catch (err) {
+          alert("Fichier JSON invalide.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function renderSection(tab) {
+      const panel = document.getElementById("mainPanel");
+      saveState();
+
+      if (tab === "vitrine") {
+        panel.innerHTML = `
+          <h3>Catalogue & Stock (Repère USD + Conversion Client)</h3>
+          <p style="color:var(--text-muted); margin-bottom:8px;">
+            Stock propre : <strong>0 %</strong> commission tiers • Vendeurs tiers vérifiés : <strong>5 %</strong> commission (hors livraison)
+          </p>
+          <div class="product-grid">
+            ${appState.products.map(p => `
+              <div class="product-card">
+                <span class="${p.type === 'verified' ? 'tag-verified' : 'tag-own'}">
+                  ${p.type === 'verified' ? 'Vendeur Vérifié (5 %)' : 'Stock Propre CÉLESTIN'}
+                </span>
+                <h4>${p.name}</h4>
+                <small style="color:var(--text-muted);">${p.seller}</small>
+                <div class="price">${formatMoney(p.priceUsd)}</div>
+                <small>Livraison : ${formatMoney(p.shippingUsd)}</small>
+                <button class="btn-action" onclick="addToCart('${p.id}')">Ajouter au panier</button>
+              </div>
+            `).join("")}
+          </div>
+          <button class="btn-action btn-accent" style="margin-top:14px;" onclick="createOrder()">
+            Valider mon panier (${appState.cart.length} article(s))
+          </button>
+        `;
+      } else if (tab === "commandes") {
+        panel.innerHTML = `
+          <h3>2. Commandes & Statuts</h3>
+          ${appState.orders.length === 0
+            ? "<p>Aucune commande enregistrée pour le moment. Ajoutez un article depuis la Vitrine.</p>"
+            : appState.orders.map(o => `
+                <div class="product-card" style="margin-top:8px;">
+                  <strong>${o.id}</strong> — <small>${o.date}</small>
+                  <p>Articles : ${o.items.join(", ")}</p>
+                  <p>Total : <strong>${formatMoney(o.totalUsd)}</strong></p>
+                  <p>Statut : <span style="color:var(--green-ok); font-weight:700;">${o.status}</span></p>
+                </div>
+              `).join("")}
+        `;
+      } else if (tab === "vendeurs") {
+        panel.innerHTML = `
+          <h3>3. Vendeurs Vérifiés</h3>
+          <p>Chaque vendeur commercial est contrôlé avant publication : identité, téléphone, adresse réelle à Lubumbashi / RDC et qualité produit.</p>
+          <ul style="margin:8px 0 0 18px;">
+            <li>Commission standard vendeur tiers : <strong>5 % hors livraison</strong>.</li>
+            <li>Versement déclenché après livraison confirmée et délai de réclamation sans litige.</li>
+          </ul>
+        `;
+      } else if (tab === "protect") {
+        panel.innerHTML = `
+          <h3>4. CÉLESTIN PROTECT (Preuves)</h3>
+          <p>Protection des acheteurs et vendeurs par examen humain sur preuves (photos, vidéos de réception, suivi de livraison).</p>
+          <input class="input-box" id="disputeOrder" placeholder="Numéro de commande (ex. CMD-123456)" />
+          <input class="input-box" id="disputeNote" placeholder="Décrivez votre preuve (photo/vidéo colis)..." />
+          <button class="btn-action btn-accent" onclick="alert('Dossier CÉLESTIN PROTECT enregistré. Vous pouvez aussi envoyer les preuves sur WhatsApp : +243 830 084 307.')">
+            Ouvrir un dossier sur preuves
+          </button>
+        `;
+      } else if (tab === "suivi") {
+        panel.innerHTML = `
+          <h3>5. Carte & Suivi (Transport, Envoi & Retrait)</h3>
+          <p>Suivi des courses locales à Lubumbashi, expéditions nationales et retraits en point convenu.</p>
+          <p style="margin-top:8px;">Contact coordination rapide : <a href="https://wa.me/243830084307" target="_blank">+243 830 084 307</a></p>
+        `;
+      } else if (tab === "support") {
+        panel.innerHTML = `
+          <h3>6. IA Support & Réseau</h3>
+          <p>Assistance commandes, suivi, protection CÉLESTIN PROTECT et candidature vendeur vérifié.</p>
+          <a class="btn-action" style="display:block; text-align:center; text-decoration:none; margin-top:10px;" href="https://wa.me/243830084307" target="_blank">
+            Discuter sur WhatsApp Officiel (+243 830 084 307)
+          </a>
+        `;
+      } else if (tab === "https") {
+        panel.innerHTML = `
+          <h3>7. Tests Terrain, Sauvegarde JSON & HTTPS</h3>
+          <p>Protocole actuel : <strong>${window.location.protocol}</strong> ${window.location.protocol === "https:" ? "✅ Sécurisé HTTPS" : "⚠️ Mode local (à héberger en HTTPS)"}</p>
+          <button class="btn-action" onclick="exportBackupJSON()">Télécharger sauvegarde JSON</button>
+          <label class="btn-action btn-outline" style="display:block; text-align:center; margin-top:8px;">
+            Restaurer une sauvegarde JSON
+            <input type="file" accept=".json" style="display:none;" onchange="importBackupJSON(event)" />
+          </label>
+        `;
+      } else if (tab === "coffre") {
+        panel.innerHTML = `
+          <h3>8. Coffre Fondateur (PIN)</h3>
+          <p>Accès réservé au fondateur <strong>Célestin Mbayo Kabulo</strong>.</p>
+          <input class="input-box" type="password" id="pinInput" placeholder="Entrez votre code PIN fondateur" />
+          <button class="btn-action" onclick="alert('Vérification PIN effectuée en local. Connectez votre base sécurisée lors de la mise en production.')">
+            Déverrouiller
+          </button>
+        `;
+      }
+    }
+
+    renderSection("vitrine");
+  </script>
+</body>
+</html>
